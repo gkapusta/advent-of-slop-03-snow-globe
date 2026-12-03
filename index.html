@@ -3,20 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Shake Warszawa</title>
+    <meta
+      name="description"
+      content="A voxel Warszawa in a snow globe. Shake it: the snow flies, a tram is late, and another Żabka opens."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Shake Warszawa" />
+    <meta
+      property="og:description"
+      content="A voxel Warszawa in a snow globe. Shake it: the snow flies, a tram is late, and another Żabka opens."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E"
+    />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="3" name="Snow globe"></advent-badge>
+    <main id="app">
+      <h1 class="sr">Shake Warszawa: a snow globe</h1>
+      <canvas id="globe" aria-label="A snow globe with a small Warszawa inside. Drag it to shake it."></canvas>
+      <p id="hint">Drag the globe to shake it</p>
+      <section id="board" aria-live="polite" aria-label="City information board">
+        <div id="board-head">
+          <b>WARSZAWA</b>
+          <span id="board-time"></span>
+          <button id="shake" type="button">SHAKE</button>
+        </div>
+        <div id="board-stats"></div>
+        <div id="board-news"></div>
+      </section>
+    </main>
   </body>
 </html>

@@ -1,0 +1,131 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* A dark room, a few lights out of focus, and a table. */
+body {
+  background:
+    radial-gradient(circle at 14% 22%, rgb(255 190 90 / 30%) 0 3.5vmin, transparent 7vmin),
+    radial-gradient(circle at 82% 16%, rgb(255 120 110 / 26%) 0 2.6vmin, transparent 6vmin),
+    radial-gradient(circle at 70% 36%, rgb(120 200 255 / 20%) 0 2vmin, transparent 5vmin),
+    radial-gradient(circle at 26% 44%, rgb(140 230 150 / 18%) 0 1.8vmin, transparent 4.5vmin),
+    radial-gradient(circle at 91% 48%, rgb(255 210 120 / 22%) 0 2.4vmin, transparent 5.5vmin),
+    radial-gradient(circle at 6% 55%, rgb(255 140 200 / 16%) 0 2vmin, transparent 5vmin),
+    linear-gradient(transparent 0 60%, #3a2114 60%, #1c0f08 100%),
+    radial-gradient(ellipse at 50% 30%, #24365a, #0a0f1c 75%);
+  color: #ffb000;
+}
+
+#globe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#globe.held {
+  cursor: grabbing;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#hint {
+  position: fixed;
+  top: 34px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: #dfe9ff;
+  font: italic 17px Georgia, serif;
+  text-align: center;
+  text-shadow: 0 1px 6px #000;
+  pointer-events: none;
+  animation: nudge 1.6s ease-in-out infinite;
+}
+
+#hint[hidden] {
+  display: none;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+/* A passenger information board, like the ones at the tram stops. */
+#board {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  box-sizing: border-box;
+  width: min(680px, calc(100vw - 20px));
+  padding: 9px 14px 10px;
+  transform: translateX(-50%);
+  border: 2px solid #2a2a2a;
+  border-radius: 6px;
+  background: #0b0b0b;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 60%);
+  font: 700 14px/1.45 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 6px rgb(255 176 0 / 55%);
+}
+
+#board-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #3a2a00;
+}
+
+#board-head b {
+  flex: 1;
+  letter-spacing: 0.2em;
+}
+
+#board-stats {
+  padding: 5px 0 2px;
+  color: #ffcf66;
+  font-weight: 400;
+}
+
+#board-news {
+  min-height: 2.9em;
+  text-transform: uppercase;
+}
+
+#shake {
+  padding: 3px 12px;
+  border: 2px solid #ffb000;
+  border-radius: 4px;
+  background: transparent;
+  color: #ffb000;
+  font: inherit;
+  cursor: pointer;
+}
+
+#shake:hover,
+#shake:focus-visible {
+  background: #ffb000;
+  color: #0b0b0b;
+  outline: none;
+}
+
+@media (max-width: 520px) {
+  #board {
+    font-size: 12px;
+  }
+}
